@@ -1,0 +1,53 @@
+{
+  "actor": {
+    "id": "1eDavbJc8Rl4ThXsO",
+    "fullName": "benthepythondev/okx-market-data-scraper",
+    "title": "OKX Market Data Scraper - Spot Tickers",
+    "url": "https://apify.com/benthepythondev/okx-market-data-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.002,
+      "BRONZE": 0.0018,
+      "SILVER": 0.0017,
+      "GOLD": 0.0016,
+      "PLATINUM": 0.0015,
+      "DIAMOND": 0.0014
+    }
+  },
+  "storeOffer": "from $1.60 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "G7hOdQhfLRfXfXyOJ",
+    "buildNumber": "1.0.2",
+    "finishedAt": "2026-11-25T00:46:48.659Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "NYah0UlixP8wsyJsK",
+    "datasetId": "dsMbGaMAtPJTWEoFQ",
+    "input": {
+      "query": "BTC",
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T05:17:40.154Z",
+    "finishedAt": "2026-12-17T05:17:43.344Z",
+    "status": "SUCCEEDED",
+    "buildId": "G7hOdQhfLRfXfXyOJ",
+    "buildNumber": "1.0.2",
+    "rows": 3
+  },
+  "verifiedAt": "2026-12-17"
+}

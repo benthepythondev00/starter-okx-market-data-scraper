@@ -1,0 +1,53 @@
+# OKX Market Data Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the OKX Market Data Scraper - Spot Tickers Apify Actor. Exports OKX spot tickers as structured JSON with instrument_id, instrument_type, last, last_size, ask, bid, open_24h, high_24h, low_24h, volume_24h, quote_volume_24h, timestamp, source, scraped_at plus derived base_currency, quote_currency, okx_trade_url, last_price, bid_price, ask_price, spread, change_24h_pct, has_bid_ask, is_usdt_pair, timestamp_iso and run totals. Live sample run returned 3 rows on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/okx-market-data-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~okx-market-data-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations); OKX's public endpoint needs no key
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.002 per result ($2.00 per 1,000 results); Bronze $0.0018; Silver $0.0017; Gold $0.0016 ($1.60 per 1,000 from the Store page); Platinum $0.0015; Diamond $0.0014
+- Limits: query is a case-insensitive substring of instrument_id only (default and prefill "BTC-USDT"); maxResults is 1 to 1000 (default 3); blank query sent straight to the Actor skips filtering
+- Source: GET https://www.okx.com/api/v5/market/tickers?instType=SPOT (1,255 spot tickers on 2026-12-17, rate limit 20 requests per 2 seconds per IP); no login, OKX key, proxy or JavaScript
+- Behavior: rows stay in OKX response order; a no-match run saves one {"status":"no_results","message":...} row and ends SUCCEEDED; 9 of 1,255 tickers had an empty bid or ask on 2026-12-17; volume_24h is base volume and quote_volume_24h is quote volume
+- Output: instrument_id, instrument_type, last, last_size, ask, bid, open_24h, high_24h, low_24h, volume_24h, quote_volume_24h, timestamp, source, scraped_at
+- Derived fields: base_currency, quote_currency, okx_trade_url, last_price, bid_price, ask_price, spread, change_24h_pct, has_bid_ask, is_usdt_pair, timestamp_iso, records_returned, unique_base_currencies, unique_quote_currencies, usdt_pair_count, bid_ask_count, total_quote_volume_24h
+- Last verified: 2026-12-17 against live actor 1eDavbJc8Rl4ThXsO, build 1.0.2 (G7hOdQhfLRfXfXyOJ), live run NYah0UlixP8wsyJsK
+
+## Files
+
+- python/okx_market_data_cli.py: Python 3.9+ CLI, zero dependencies
+- node/okx_market_data_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run NYah0UlixP8wsyJsK on 2026-12-17
+- skills/okx-market-data-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, source behavior and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"query":"BTC","maxResults":3}
+
+## Output fields
+
+instrument_id, instrument_type, last, last_size, ask, bid, open_24h, high_24h, low_24h, volume_24h, quote_volume_24h, timestamp, source, scraped_at. The starter adds base_currency, quote_currency, okx_trade_url, last_price, bid_price, ask_price, spread, change_24h_pct, has_bid_ask, is_usdt_pair, timestamp_iso, records_returned, unique_base_currencies, unique_quote_currencies, usdt_pair_count, bid_ask_count and total_quote_volume_24h.
+
+## Example commands
+
+python3 python/okx_market_data_cli.py --query BTC --max-results 3 --output tickers.json --csv tickers.csv
+node node/okx_market_data_cli.mjs --query ETH --max-results 20 --output tickers.json --csv tickers.csv
+python3 python/okx_market_data_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + maxResults * $0.002 and requests memory=512. With the default input (3 results) the worst-case cap is $0.00605; maxResults=20 caps at $0.04005; maxResults=1000 caps at $2.00005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+OKX public market data API docs: https://www.okx.com/docs-v5/en/ (GET /api/v5/market/tickers, rate limit 20 requests per 2 seconds, IP rule). okx.com robots.txt allows /api/ query URLs: https://www.okx.com/robots.txt. OKX Terms of Service grant a limited license and section 9.4 restricts commercial use without explicit OKX authorization: https://www.okx.com/en-us/help/terms-of-service. Keep source attribution, source, scraped_at and timestamp with reused rows, and review current OKX terms before commercial use or redistribution. The Actor reads public JSON without signing in or bypassing access controls.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/okx-market-data-scraper. Data source: https://www.okx.com/api/v5/market/tickers?instType=SPOT and https://www.okx.com/docs-v5/en/. Independent MIT-licensed starter, not an official OKX or Apify product.

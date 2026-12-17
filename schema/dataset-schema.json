@@ -1,0 +1,87 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "instrument_id",
+          "instrument_type",
+          "last",
+          "last_size",
+          "ask",
+          "bid",
+          "open_24h",
+          "high_24h",
+          "low_24h",
+          "volume_24h",
+          "quote_volume_24h",
+          "timestamp",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "instrument_id": {
+            "label": "Instrument Id",
+            "format": "text"
+          },
+          "instrument_type": {
+            "label": "Instrument Type",
+            "format": "text"
+          },
+          "last": {
+            "label": "Last",
+            "format": "text"
+          },
+          "last_size": {
+            "label": "Last Size",
+            "format": "text"
+          },
+          "ask": {
+            "label": "Ask",
+            "format": "text"
+          },
+          "bid": {
+            "label": "Bid",
+            "format": "text"
+          },
+          "open_24h": {
+            "label": "Open 24H",
+            "format": "text"
+          },
+          "high_24h": {
+            "label": "High 24H",
+            "format": "text"
+          },
+          "low_24h": {
+            "label": "Low 24H",
+            "format": "text"
+          },
+          "volume_24h": {
+            "label": "Volume 24H",
+            "format": "number"
+          },
+          "quote_volume_24h": {
+            "label": "Quote Volume 24H",
+            "format": "number"
+          },
+          "timestamp": {
+            "label": "Timestamp",
+            "format": "date"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
